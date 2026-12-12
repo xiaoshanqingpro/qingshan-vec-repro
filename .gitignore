@@ -1,0 +1,16 @@
+# Allow only the source and documentation intended for this repository.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/docs/
+!/docs/SOURCE_MANIFEST.md
+!/docs/RELEASE_AUDIT.md
+!/src/
+!/src/run.py
+!/src/nov01_heart.py
+!/src/nov17_t1.py
+!/src/nov17_embryo.py
+!/src/nov17_t3.py
+!/tests/
+!/tests/smoke_test.py
