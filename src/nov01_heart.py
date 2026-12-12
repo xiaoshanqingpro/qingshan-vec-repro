@@ -43,12 +43,12 @@ def log_volume(stage):
     return np.log(radius ** 3)
 
 
-def generate(first, prev, last):
-    indices = sample_soft(last, prev)
+def generate(first, prev, last, *, seed=2, beta=2.0, damp=0.7):
+    indices = sample_soft(last, prev, seed=seed, beta=beta)
     design = np.vstack([np.ones(3), [8.25, 8.75, 9.5]]).T
     volumes = [log_volume(stage) for stage in (first, prev, last)]
     slope = np.linalg.lstsq(design, volumes, rcond=None)[0][1]
-    target = volumes[-1] + 0.7 * slope * (12.5 - 9.5)
+    target = volumes[-1] + damp * slope * (12.5 - 9.5)
     scale = float(np.exp((target - volumes[-1]) / 3.0))
     xyz = last.obsm["spatial_3D"][indices]
     center = xyz.mean(0)

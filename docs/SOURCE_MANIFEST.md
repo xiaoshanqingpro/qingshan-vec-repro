@@ -1,6 +1,6 @@
 # Counted methods and source notes
 
-The team method report, sections 4.1–4.4, describes the four recipes. The two original code snapshots establish the executable details. This release keeps the branches used for the counted forecasts.
+The team method report, sections 4.1–4.4, describes the four recipes. The two original code snapshots establish the executable details. The direct runner keeps the counted forecasts. The [portable harness](../harness/README.md) also implements the Heart control and finalist comparison logic.
 
 | Entry | Original team code | Reproduction module |
 | --- | --- | --- |

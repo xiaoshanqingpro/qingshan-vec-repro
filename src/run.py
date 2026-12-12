@@ -88,18 +88,21 @@ def read_stage(path, genes, *, spatial, labels):
         stage.file.close()
 
 
-def run(name, inputs, output_dir):
+def load_inputs(name, inputs):
     task = TASKS[name]
-    target = output_dir / task.filename
-    if target.exists():
-        raise FileExistsError(f"Choose a new output directory to preserve {target}")
     genes = read_panel(inputs / "panels", task)
     stages = [
         read_stage(inputs / (stage + ".h5ad"), genes, spatial=name != "T1",
                    labels=name != "T3")
         for stage in task.stages
     ]
-    matrix, coords = task.generate(*stages)
+    return genes, stages
+
+
+def write_forecast(name, genes, matrix, coords, target):
+    task = TASKS[name]
+    if target.exists():
+        raise FileExistsError(f"Choose a new output directory to preserve {target}")
     if (matrix.shape != task.shape or not np.isfinite(matrix.data).all()
             or (matrix.data < 0).any()):
         raise ValueError(f"Invalid expression output for {name}")
@@ -109,9 +112,15 @@ def run(name, inputs, output_dir):
         if coords.shape != (len(rows), 3) or not np.isfinite(coords).all():
             raise ValueError(f"Invalid spatial output for {name}")
         result.obsm["spatial_3D"] = np.asarray(coords, dtype=np.float32)
-    output_dir.mkdir(exist_ok=True, parents=True)
+    target.parent.mkdir(exist_ok=True, parents=True)
     result.write_h5ad(target, compression="gzip")
     print(f"{name}  {result.n_obs} x {result.n_vars}  {target.name}")
+
+
+def run(name, inputs, output_dir):
+    task = TASKS[name]
+    genes, stages = load_inputs(name, inputs)
+    write_forecast(name, genes, *task.generate(*stages), output_dir / task.filename)
 
 
 def main():

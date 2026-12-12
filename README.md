@@ -24,6 +24,14 @@ python tests/smoke_test.py
 
 The test generates sparse AnnData files in a temporary directory. It runs all four tasks twice, reopens the H5AD outputs and checks their dimensions, gene order, donor stages, coordinates and deterministic sampling. After dependency installation, the test works offline without an account or challenge files.
 
+## Run the experiment harness
+
+```sh
+python -m harness demo
+```
+
+This offline example freezes the Heart plan, supervises a worker, produces three candidates, selects one and verifies its provenance. Run [the local harness](harness/README.md) on your own inputs to inspect the candidate ranking and file digests. The guide also includes a paired validation example for T1, T2 and T3.
+
 ## Supply the official inputs
 
 1. Use the [organisers’ data page](https://virtualembryo.ai/challenge/data) to obtain the released training files through your own authorised access. Heart uses training data alone. T1, Embryo and T3 also require the respective official validation stages released for P3. Availability depends on the organisers. If you lack those files, you can still run the synthetic test.
@@ -58,7 +66,7 @@ The default destination is `outputs/`. Existing files are protected from overwri
 
 ## What can be reproduced
 
-The code regenerates the selected forecasts given matching inputs. It omits the original candidate search, private run records, evaluation and upload steps. It requires no model weights or scoring package. The dependencies pin the versions used in the synthetic check. Different numerical libraries, row order, metadata and HDF5 compression can affect reproducibility or file hashes.
+The code regenerates the selected forecasts given matching inputs. The portable harness additionally replays the Heart selection and compares supplied validation metrics. Only raw metric calibration requires the separate evaluator. The original hosted agent sessions and uploads are outside this release. The dependencies pin the versions used in the synthetic check. Different numerical libraries, row order, metadata and HDF5 compression can affect reproducibility or file hashes.
 
 The smoke test checks computation and file structure. Official scores require the organisers’ held-out evaluation. T3 estimates a population shift and makes no gene-specific mechanistic prediction.
 

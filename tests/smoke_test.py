@@ -28,7 +28,7 @@ def genes(n):
 
 def fixtures(root):
     panels = root / "panels"
-    panels.mkdir()
+    panels.mkdir(parents=True)
     index = {}
     for board, (_, _, n_genes) in BOARDS.items():
         panel = "\n".join(genes(n_genes))
@@ -41,7 +41,7 @@ def fixtures(root):
     samples = [
         ("train/T2/E8.25_late", 180, 1),
         ("train/T2/E8.75", 3150, 2),
-        ("train/T2/E9.5", 360, 3),
+        ("train/T2/E9.5", 2400, 3),
         ("train/E9.5_RNA", 240, 4),
         ("validation/T1/E10.5_RNA", 4100, 5),
         ("validation/T2/E7.5", 1600, 6),

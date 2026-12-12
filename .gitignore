@@ -14,3 +14,10 @@
 !/src/nov17_t3.py
 !/tests/
 !/tests/smoke_test.py
+!/harness/
+!/harness/__init__.py
+!/harness/__main__.py
+!/harness/heart.py
+!/harness/validation.py
+!/harness/README.md
+!/tests/harness_test.py
